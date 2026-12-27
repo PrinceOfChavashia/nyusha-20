@@ -146,7 +146,6 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="foot-bottom mono">
-        <span>сделано с Blender + Nuxt + щепоткой Outlast</span>
         <span>2026 · НЮША (АННА) EDITION</span>
       </div>
     </div>
