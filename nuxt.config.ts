@@ -6,13 +6,13 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'ru' },
-      title: 'С др, Нюша (Анна)',
+      title: 'С др',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Тебе уже 20, держи прикол' },
-        { property: 'og:title', content: 'С др, Нюша (Анна)' },
-        { property: 'og:description', content: 'Тебе уже 20, держи прикол' },
+        { name: 'description', content: 'Тебе уже 20, держи хуйню)' },
+        { property: 'og:title', content: 'С др' },
+        { property: 'og:description', content: 'Тебе уже 20, держи хуйню)' },
         { name: 'theme-color', content: '#ff9ec7' }
       ],
       link: [
