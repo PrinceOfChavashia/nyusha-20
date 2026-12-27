@@ -6,11 +6,13 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'ru' },
-      title: 'НЮША (АННА?!) — С 20-ЛЕТИЕМ!',
+      title: 'С др, Нюша (Анна)',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Интерактивный сайт-подарок на 20-летие для Нюши, которая внезапно Анна.' },
+        { name: 'description', content: 'Тебе уже 20, держи прикол' },
+        { property: 'og:title', content: 'С др, Нюша (Анна)' },
+        { property: 'og:description', content: 'Тебе уже 20, держи прикол' },
         { name: 'theme-color', content: '#ff9ec7' }
       ],
       link: [
