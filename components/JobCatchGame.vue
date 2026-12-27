@@ -110,7 +110,7 @@ function petCat() {
           <span class="chip mono">МИНИ-ИГРА #3 // АНТИСТРЕСС</span>
           <h3 class="card-title display-font">ПОГЛАДЬ<br>РЫЖЕГО</h3>
           <p class="card-sub">
-            Покрути или потыкай 3D-кота из Blender — он мурчит (со звуком!).
+            Покрути или потыкай кота — он мурчит (со звуком!).
           </p>
 
           <div class="cat-stage">

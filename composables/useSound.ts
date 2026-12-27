@@ -89,9 +89,37 @@ export function useSound() {
     lfo.stop(c.currentTime + 0.44)
   }
 
+  const playNote = (freq: number) => {
+    const c = getCtx()
+    if (!c) return
+    const now = c.currentTime
+    // Warm piano-like tone: fundamental triangle + soft octave sine
+    const osc1 = c.createOscillator()
+    const osc2 = c.createOscillator()
+    const g = c.createGain()
+    osc1.type = 'triangle'
+    osc2.type = 'sine'
+    osc1.frequency.setValueAtTime(freq, now)
+    osc2.frequency.setValueAtTime(freq * 2, now)
+    const g2 = c.createGain()
+    g2.gain.setValueAtTime(0.22, now)
+
+    g.gain.setValueAtTime(0.001, now)
+    g.gain.linearRampToValueAtTime(0.14, now + 0.012)
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.55)
+
+    osc1.connect(g)
+    osc2.connect(g2).connect(g)
+    g.connect(c.destination)
+    osc1.start(now)
+    osc2.start(now)
+    osc1.stop(now + 0.58)
+    osc2.stop(now + 0.58)
+  }
+
   const playClick = () => {
     playPop(340)
   }
 
-  return { soundEnabled, toggleSound, playPop, playError, playWin, playPurr, playClick }
+  return { soundEnabled, toggleSound, playPop, playError, playWin, playPurr, playNote, playClick }
 }

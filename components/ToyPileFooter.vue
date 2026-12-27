@@ -2,7 +2,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import Matter from 'matter-js'
 
-const { playPop, playWin } = useSound()
+const { playWin, playNote } = useSound()
 
 const pitRef = ref<HTMLElement | null>(null)
 const items = ref<{ id: number; emoji: string; bg: string; x: number; y: number; a: number; r: number }[]>([])
@@ -43,7 +43,33 @@ function shakePile() {
   })
 }
 
-const titleLetters = 'С ДНЁМ РОЖДЕНИЯ!'.split('')
+// Musical piano scale mapped across the letters of "С ДНЁМ РОЖДЕНИЯ!"
+const pianoNotes = [
+  261.63, // C4
+  293.66, // D4
+  329.63, // E4
+  349.23, // F4
+  392.00, // G4
+  440.00, // A4
+  493.88, // B4
+  523.25, // C5
+  587.33, // D5
+  659.25, // E5
+  698.46, // F5
+  783.99, // G5
+  880.00, // A5
+  987.77, // B5
+  1046.50 // C6
+]
+
+const titleLetters = 'С ДНЁМ РОЖДЕНИЯ!'.split('').map((ch, idx, arr) => {
+  const noteIdx = arr.slice(0, idx).filter(c => c !== ' ').length
+  return { ch, freq: ch === ' ' ? 0 : pianoNotes[noteIdx % pianoNotes.length] }
+})
+
+function onLetterHover(item: { ch: string; freq: number }) {
+  if (item.freq > 0) playNote(item.freq)
+}
 
 onMounted(() => {
   const el = pitRef.value
@@ -118,12 +144,12 @@ onBeforeUnmount(() => {
 
       <div class="hop-title display-font" aria-label="С днём рождения">
         <span
-          v-for="(ch, i) in titleLetters"
+          v-for="(item, i) in titleLetters"
           :key="i"
           class="hop-ch"
           :style="{ animationDelay: `${i * 0.04}s` }"
-          @mouseenter="playPop(460 + i * 25)"
-        >{{ ch === ' ' ? '\u00A0' : ch }}</span>
+          @mouseenter="onLetterHover(item)"
+        >{{ item.ch === ' ' ? '\u00A0' : item.ch }}</span>
       </div>
 
       <div class="pit-wrap" ref="pitRef">
